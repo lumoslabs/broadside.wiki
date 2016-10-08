@@ -33,7 +33,9 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
 1. See more [configuration options](Configuration)
 
 ## ECS Setup
-Broadside does not manage task and service creation (yet), so you may wish to handle the following steps using [terraform](https://www.terraform.io) or [aws cli](http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html).
+**Broadside can now setup your `task_definition` and `service` via the `bootstrap` command**, provided you configured the `task_definition_config` and `service_config` in your target. 
+
+You may alternatively choose to handle the setup steps using [terraform](https://www.terraform.io) or [aws cli](http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html).  
 
 1. In the ECS console, create a task definition for your application. The name of that task definition must match the _family_, e.g. APPNAME\_DEPLOYTARGET
 1. In the task definition, set up your containers:
