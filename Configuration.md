@@ -84,6 +84,9 @@ Default command to use if not specified in the deploy target.
 #### deploy.predeploy_commands
 List of default commands to run in an instance of the application prior to performing the deploy.
 
+#### deploy.bootstrap_commands
+List of commands to run when bootstrapping a new instance of the application.
+
 #### deploy.instance
 
 #### ecs.cluster
