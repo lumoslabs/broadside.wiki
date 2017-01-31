@@ -1,2 +1,0 @@
-# Troubleshooting
-Work in progress.
