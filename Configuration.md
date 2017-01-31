@@ -13,7 +13,7 @@ end
 
 Both these files are just raw ruby that will be evaluated, so you can do whatever you want in there as long as you have a `Broadside.configure` block.
 
-## List of Configurations
+## Gem Level Configurations
 - `aws.region` AWS region that your infrastructure is hosted on.
 - `aws.credentials` You can set this manually or it will be automatically constructed with the machine's default credentials as `Aws::SharedCredentials.new.credentials`.  See [AWS Setup](AWS Setup) for more details.
 - `ecs.cluster` Name of the ECS cluster that will be the default deployment destination. (**REQUIRED**)
@@ -56,7 +56,7 @@ config.targets = {
 }
 ```
 
-# Target Configuration
+## Target Configuration
 
 Targets can be configured independently of each other and also overload some higher level config on a case by case basis.  Each target consists of a hash and can have the following keys configured:
 
