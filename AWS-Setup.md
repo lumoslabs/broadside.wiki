@@ -4,7 +4,7 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
 ## Terminology
 - __task definition__: An ECS construct defining a single application's container configurations. See more information [here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html)
 - __service__: An ECS construct that defines a group of running instances of a configured task definition. See more information [here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html)
-- __target__ or __deploy target__: An application can define multiple deploy targets which may specify different commands to run, a different scale, and different environment variables. Commonly, applications may have `staging` and `production` environments, as well as running a web server, background jobs, and other various tasks. For instance, if an application defines a `staging`/`production` environment along with a web server and background worker, the deploy targets will be:
+- __target__: An application can define multiple targets which may specify different commands to run, different docker images to spin up, a different scale, different environment variables, and so on. Commonly, applications may have `staging` and `production` environments, as well as running a web server, background jobs, and other various tasks. For instance, if an application defines a `staging`/`production` environment along with a web server and background worker, the deploy targets will be:
 
   ```
   staging_web
@@ -23,7 +23,6 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
   Broadside.configure do |config|
     config.application = 'your_application_name'
     config.docker_image = 'your_image'
-    config.deploy.type = 'ecs'
     config.ecs.cluster = 'your_cluster'
     config.targets = {}
   end
@@ -34,22 +33,18 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
 
 ## ECS Setup
 
-### **Broadside can now setup your `task_definition` and `service` via the `bootstrap` command**, provided you configured the `task_definition_config` and `service_config` in your target. 
+### AWS Credentials
 
-You may alternatively choose to handle the setup steps using [terraform](https://www.terraform.io) or [aws cli](http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html).  
+Broadside expects AWS credentials to exist in dotfiles as expected for [aws cli](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html). Essentially, you will need the following file:
 
-But if you refuse to `bootstrap` (we really recommend it), here are the steps for the AWS GUI setup:
+__~/.aws/credentials__
+```
+[default]
+aws_access_key_id=YOUR_ACCESS_KEY_ID
+aws_secret_access_key=YOUR_SECRET_ACCESS_KEY
+```
 
-1. In the ECS console, create a task definition for your application. The name of that task definition must match the _family_, e.g. APPNAME\_DEPLOYTARGET
-1. In the task definition, set up your containers:
-  - The first container of the task definition must have the same name as the family, and must run the primary application.
-  - Subsequent containers will be ignored by broadside.
-  - Volumes, links, and compute resources will be ignored by broadside.
-1. If running a web application, optionally create an elastic load balancer.
-1. Create a service named after the family, within the cluster that you specified in the `broadside.conf.rb`. Set the initial scale to 0.
-1. Note that your cluster needs to have enough compute resources to handle your application, otherwise you will be unable to deploy it.
-
-## Deploy your application
+### IAM Permissions
 1. Broadside uses the AWS API and thus requires permissions to perform deployments. Here is a suitable IAM policy:
 
   ```
@@ -98,19 +93,20 @@ But if you refuse to `bootstrap` (we really recommend it), here are the steps fo
   }
   ```
 
-1. Broadside expects AWS credentials to exist in dotfiles as expected for [aws cli](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html). Essentially, you will need the following file:
+### Service and Task Definition Setup
+#### The Easy Way
+**Broadside can now setup your `task_definition` and `service` via the `bootstrap` command**, provided you configured the `task_definition_config` and `service_config` in your target. 
 
-  __~/.aws/credentials__
-  ```
-  [default]
-  aws_access_key_id=YOUR_ACCESS_KEY_ID
-  aws_secret_access_key=YOUR_SECRET_ACCESS_KEY
-  ```
+You may alternatively choose to handle the setup steps using [terraform](https://www.terraform.io) or [aws cli](http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html).  
 
-1. You can now deploy your application:
+#### The Really Annoying Way
+If you refuse to `bootstrap` (we really recommend it), here are the steps for the AWS GUI setup:
 
-  ```
-  broadside deploy short -t $YOUR_TARGET --tag $YOUR_TAG
-  ```
-
-1. See more in the [command-line reference](CLI-reference).
+1. In the ECS console, create a task definition for your application. The name of that task definition must match the _family_, e.g. APPNAME\_DEPLOYTARGET
+1. In the task definition, set up your containers:
+  - The first container of the task definition must have the same name as the family, and must run the primary application.
+  - Subsequent containers will be ignored by broadside.
+  - Volumes, links, and compute resources will be ignored by broadside.
+1. If running a web application, optionally create an elastic load balancer.
+1. Create a service named after the family, within the cluster that you specified in the `broadside.conf.rb`. Set the initial scale to 0.
+1. Note that your cluster needs to have enough compute resources to handle your application, otherwise you will be unable to deploy it.
