@@ -15,7 +15,7 @@ Both these files are just raw ruby that will be evaluated, so you can do whateve
 
 ## List of Configurations
 - `aws.region` AWS region that your infrastructure is hosted on.
-- `aws.credentials` You can set this manually or it will be automatically constructed with the machine's default credentials as `Aws::SharedCredentials.new.credentials`.
+- `aws.credentials` You can set this manually or it will be automatically constructed with the machine's default credentials as `Aws::SharedCredentials.new.credentials`.  See [AWS Setup](AWS Setup) for more details.
 - `ecs.cluster` Name of the ECS cluster that will be the default deployment destination. (**REQUIRED**)
 - `ecs.poll_frequency` Number of seconds in between polling ECS for deployment status updates.
 - `application` Name of your application (**REQUIRED**)
