@@ -10,29 +10,32 @@ end
 By default, the CLI will assume the existence of a `config/broadside.conf.rb` file in your application root directory. You may optionally place a `~/.broadside/config.rb` global configuration file in your home directory. The global configuration will be used as a fallback, which is useful for defining `ssh` configs or other defaults that a specific application would not want to check in.
 
 ## List of Configurations
-#### base.application
-Name of your application.
-
-#### base.docker_image
-Docker image that your application uses.
-
-#### base.logger
-
-#### base.prehook
-See section on [hooks](#hooks)
-
-#### base.posthook
-See section on [hooks](#hooks)
-
 #### aws.region
 AWS region that your infrastructure is hosted on.
 
 #### aws.credentials
 
-#### deploy.type
-Currently only supports `'ecs'`.
+#### ecs.cluster
+Name of ECS cluster for where to deploy the application
 
-#### deploy.ssh
+#### ecs.poll_frequency
+Number of seconds in between polling ECS for deployment status updates.
+
+#### application
+Name of your application.
+
+#### docker_image
+Docker image that your application uses.
+
+#### logger
+
+#### prehook
+See section on [hooks](#hooks)
+
+#### posthook
+See section on [hooks](#hooks)
+
+#### ssh
 SSH configurations to access instances in your cluster. Expects format:
 
 ```ruby
@@ -46,18 +49,10 @@ TARGET_NAME: {
 }
 ```
 
-#### deploy.tag
-Default tag to use for deployments.
-
-#### deploy.rollback
-Default number of releases to rollback on failure
-
-#### deploy.timeout
+#### timeout
 Number of seconds given for deployment until considered a failure.
 
-#### deploy.target
-Default deploy target to use.
-#### deploy.targets
+#### targets
 Your deploy targets. Expects format:
 
 ```ruby
@@ -72,27 +67,25 @@ Your deploy targets. Expects format:
 }
 ```
 
-#### deploy.scale
+# Target Configuration
+
+Targets can be configured independently of each other and also overload some higher level config on a case by case basis.
+
+#### scale
 Default scale used if not specified in deploy targets.
 
-#### deploy.env_vars
-Key-value mapping of environment variables to inject in to the docker container. Normally loaded through an `env_file` specified in the deploy target.
+#### env_files
+String or array containing strings pointing to key-value mapping of environment variables to inject in to the docker container.
 
-#### deploy.command
-Default command to use if not specified in the deploy target.
+#### command
+Default command to use
 
-#### deploy.predeploy_commands
+#### predeploy_commands
 List of default commands to run in an instance of the application prior to performing the deploy.
 
-#### deploy.instance
-
-#### ecs.cluster
-Name of ECS cluster for where to deploy the application
-
-#### ecs.poll_frequency
-Number of seconds in between polling ECS for deployment status updates.
 
 # Hooks
+
 - You can define your own prehooks and posthooks if you are using broadside from the command line.
 - This can be useful if you need to perform some prerequisite actions or cleanup tasks.
 - In your `broadside.conf.rb`, add the following:
