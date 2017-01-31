@@ -69,7 +69,7 @@ Your deploy targets. Expects format:
 
 # Target Configuration
 
-Targets can be configured independently of each other and also overload some higher level config on a case by case basis.
+Targets can be configured independently of each other and also overload some higher level config on a case by case basis.  Each target can have the following keys configured:
 
 #### scale
 Default scale used if not specified in deploy targets.
