@@ -14,14 +14,14 @@ By default, the CLI will assume the existence of a `config/broadside.conf.rb` fi
 ## List of Configurations
 - `aws.region` AWS region that your infrastructure is hosted on.
 - `aws.credentials` You can set this manually or it will be automatically constructed with the machine's default credentials as `Aws::SharedCredentials.new.credentials`.
-- `ecs.cluster` Name of the ECS cluster that will be the default deployment destination.
+- `ecs.cluster` Name of the ECS cluster that will be the default deployment destination. (**REQUIRED**)
 - `ecs.poll_frequency` Number of seconds in between polling ECS for deployment status updates.
 - `application` Name of your application (**REQUIRED**)
-- `docker_image` Docker image that your application uses.  Can be overridden on a per target basis.
+- `docker_image` Docker image that your application uses.  Can be overridden on a per target basis. (**REQUIRED**) 
 - `logger` Set it to any logger you want.
 - `prehook` See section on [hooks](#hooks).
 - `posthook` See section on [hooks](#hooks).
-- `ssh` SSH configurations to access instances in your cluster. Expects format:
+- `ssh` SSH configurations to access instances in your cluster. Required if you need to use certs or particular settings to get to your instances. Expects format:
 
 ```ruby
 config.ssh = {
@@ -65,8 +65,8 @@ Targets can be configured independently of each other and also overload some hig
 - `docker_image`: Overrides main configuration `docker_image`.
 - `env_files` String (or array containing strings - last entry in the array has precedence) pointing to files on the local machine containing key-value mapping of environment variables that will be injected into the docker container.  Broadside uses the [Dotenv](https://github.com/bkeepers/dotenv) gem to load environment files into hashes.
 - `predeploy_commands` List of default commands to run in an instance of the application prior to performing the deploy.
-- `service_config` Accepts any [valid AWS ECS service definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method)
-- `task_definition_config` Accepts any [valid AWS ECS task_definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#register_task_definition-instance_method)
+- `service_config` Accepts any [valid AWS ECS service definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method). Required for running `bootstrap` without an existing AWS Service. 
+- `task_definition_config` Accepts any [valid AWS ECS task_definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#register_task_definition-instance_method). Required for running `bootstrap` without an existing AWS Task Definition.
 
 # Hooks
 
