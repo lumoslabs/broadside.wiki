@@ -2,9 +2,9 @@
 Initial setup requires some background knowledge of how ECS operates. Refer to the [AWS documentation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_GetStarted.html) if you are new to ECS.
 
 ## Terminology
-- __task definition__: An ECS construct defining a single application's container configurations. See more information [here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html)
-- __service__: An ECS construct that defines a group of running instances of a configured task definition. See more information [here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html)
-- __target__: An application can define multiple targets which may specify different commands to run, different docker images to spin up, a different scale, different environment variables, and so on. Commonly, applications may have `staging` and `production` environments, as well as running a web server, background jobs, and other various tasks. For instance, if an application defines a `staging`/`production` environment along with a web server and background worker, the deploy targets will be:
+- __task definition__: An ECS construct defining a single application's container configurations. [More information here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html).
+- __service__: An ECS construct that defines a group of running instances of a configured task definition. [More information here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html).
+- __target__: An application can define multiple targets which may specify different commands to run, different docker images to spin up, a different scale, different environment variables, and so on. Commonly, applications may have `staging` and `production` environments, as well as running a web server, background jobs, and other various tasks. For instance, if an application defines a `staging`/`production` environment along with a web server and background worker, the deploy targets would be:
 
   ```
   staging_web
