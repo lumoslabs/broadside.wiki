@@ -1,4 +1,12 @@
 # Full Commands Listing
+For the most accurate and up to date information on what options are accepted by which commands, run
+```bash
+bundle exec broadside --help
+```
+
+#### bootstrap
+Attempt to set up a `task_definition` and `service` based on what you have configured.  Useful for getting things up and running - you usually only run it once.
+
 #### deploy short
 Initiates a deployment by first creating a new task definition with the provided docker tag, and injects environment variables from the specified `.env` file. The corresponding service is updated to deploy the new task definition, which will automatically do a blue-green deploy. On timeout or error, a rollback will ensure the most previous task definition will be deployed.
 
@@ -14,28 +22,32 @@ Creates a new task definition using the provided tag and environment variables. 
 #### deploy rollback
 Deregisters N task definitions and deploys the next valid one. For example, a rollback of 1 will deregister the currently deployed task definition and attempt to deploy the one immediately before.
 
-#### deploy status
+#### status
 Prints out useful information about what is currently deployed.
 
-#### deploy logtail
+#### logtail
 Tails the logs inside one of the running containers for your service.
 
-#### deploy ssh
+#### ssh
 SSHs into the host EC2 instance that is running one of the containers for your service.
 
-#### deploy bash
+#### bash
 Establishes a shell inside a running container for your service.
 
 # CLI example usage
 - You can run `broadside` with the `--help` flag for any command and subcommand to get usage instructions.
-- After following through the ECS Deploy Setup instructions, you can attempt to deploy your application:
+- Bootstrap your application:
+```bash
+broadside bootstrap --target TARGET
+```
+- After bootstrapping, you can attempt to deploy your application:
 
   ```
   broadside deploy short --target TARGET --tag DOCKER_TAG
   ```
 
 - A short deploy will simply launch new containers for your application if configurations have changed.
-- If you would like to run a migration or other predeploy tasks prior to your deploy, you can use the full deploy command:
+- If you would like to run predeploy tasks prior to your deploy, you can use the full deploy command:
 
   ```
   broadside deploy full --target TARGET --tag DOCKER_TAG
@@ -46,7 +58,7 @@ In this case, an automatic rollback will happen to ensure the previous (and idea
 - Following a successful deploy, you can check your service status:
 
   ```
-  broadside deploy status --target TARGET
+  broadside status --target TARGET
   ```
 
 - If you wish the rescale your service on the fly, use:
