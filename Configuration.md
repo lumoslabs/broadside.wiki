@@ -7,7 +7,9 @@ Broadside.configure do |config|
 end
 ```
 
-By default, the CLI will assume the existence of a `config/broadside.conf.rb` file in your application root directory. You may optionally place a `~/.broadside/config.rb` global configuration file in your home directory. The global configuration will be used as a fallback, which is useful for defining `ssh` configs or other defaults that a specific application would not want to check in.
+By default, the CLI will assume the existence of a `config/broadside.conf.rb` file in your application root directory. 
+
+**You may optionally place a `~/.broadside/config.rb` global configuration file in your home directory**. The global configuration will be used as a fallback, which is useful for defining `ssh` configs or other defaults that a specific application would not want to check in or that are shared across many applications on a machine.
 
 ## List of Configurations
 - `aws.region` AWS region that your infrastructure is hosted on.
