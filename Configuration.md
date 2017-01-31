@@ -45,12 +45,11 @@ config.targets = {
     scale: 2,
     env_file: '/some/path/.some.config',
     command: ['some', 'optional', 'command', 'to', 'run'],
-    predeploy_commands: [
-      'first_predeploy_command',
-    ]
+    predeploy_commands: [['rake', 'db:migrate']]
   },
   my_second_target: {
     scale: 6,
+    bootstrap_commands: [['rake', 'db:create']]
     ...
   }
 }
@@ -64,7 +63,7 @@ Targets can be configured independently of each other and also overload some hig
 - `cluster`: Overrides `ecs.cluster` for a target.
 - `command` Default command to use when starting service.
 - `docker_image`: Overrides main configuration `docker_image`.
-- `env_files` String (or array containing strings - last entry in the array has precedence) pointing to files on the local machine containing key-value mapping of environment variables that will be injected into the docker container.  Broadside uses the [Dotenv](https://github.com/bkeepers/dotenv) gem to load environment files into hashes.
+- `env_files` String (or array containing strings - last entry in the array has precedence) pointing to files on the local machine containing key-value mapping of environment variables that will be injected into the docker container.  Absolute paths are accepted as well as paths relative to `broadside.config.rb`.  Broadside uses the [Dotenv](https://github.com/bkeepers/dotenv) gem to load environment files into hashes.
 - `predeploy_commands` Array of default commands to run in an instance of the application prior to performing the deploy.  Each command is itself an array so this is required to be an array of arrays.
 - `scale` How many instances of this container do you want to launch. (**REQUIRED**)
 - `service_config` Accepts any [valid AWS ECS service definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method). Required for running `bootstrap` without an existing AWS Service.
@@ -73,7 +72,7 @@ Targets can be configured independently of each other and also overload some hig
 
 # Hooks
 
-- You can define your own prehooks and posthooks if you are using broadside from the command line.  These will be run on the local machine. This can be useful if you need to perform some prerequisite actions or cleanup tasks.
+- You can define your own pre and post hooks if you are using broadside from the command line.  These procs will be executed on the _local_ machine. This can be useful if you need to perform some prerequisite actions or cleanup tasks.
 - In your `broadside.conf.rb`, add the following:
 
   ```ruby
@@ -88,5 +87,4 @@ Targets can be configured independently of each other and also overload some hig
   end
   ```
 
-- The prehook will be called immediately after command line arguments are parsed, and the posthook after a command runs successfully. Note that the posthook does not get called if there is an error during execution.
-- If your hook needs access to the configuration, you may use `Broadside.config` to grab this object.
+- The `prehook` will be called immediately after command line arguments are parsed, and the `posthook` after a command runs successfully. Note that the `posthook` does not get called if there is an error during execution.
