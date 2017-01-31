@@ -95,19 +95,6 @@ _Or_ you can manually build an `Aws::Credentials` object and configure it at `co
   ```
 
 ### Service and Task Definition Setup
-#### The Easy Way
-**Broadside can now setup your `task_definition` and `service` via the `bootstrap` command**, provided you configured the `task_definition_config` and `service_config` in your target. 
+Broadside can setup your initial `task_definition` and `service` via the [`bootstrap` command](CLI-reference#bootstrap), provided you configured the `task_definition_config` and `service_config` in your target. 
 
-You may alternatively choose to handle the setup steps using [terraform](https://www.terraform.io) or [aws cli](http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html).  
-
-#### The Really Annoying Way
-If you refuse to `bootstrap` (we really recommend it), here are the steps for the AWS GUI setup:
-
-1. In the ECS console, create a task definition for your application. The name of that task definition must match the _family_, e.g. APPNAME\_DEPLOYTARGET
-1. In the task definition, set up your containers:
-  - The first container of the task definition must have the same name as the family, and must run the primary application.
-  - Subsequent containers will be ignored by broadside.
-  - Volumes, links, and compute resources will be ignored by broadside.
-1. If running a web application, optionally create an elastic load balancer.
-1. Create a service named after the family, within the cluster that you specified in the `broadside.conf.rb`. Set the initial scale to 0.
-1. Note that your cluster needs to have enough compute resources to handle your application, otherwise you will be unable to deploy it.
+You may alternatively choose to handle the setup steps using [terraform](https://www.terraform.io) or [aws cli](http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html) or even the AWS GUI, though we don't recommend it.
