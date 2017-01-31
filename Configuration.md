@@ -58,10 +58,12 @@ config.targets = {
 
 Targets can be configured independently of each other and also overload some higher level config on a case by case basis.  Each target consists of a hash and can have the following keys configured:
 
-- `scale`: Default scale used if not specified in deploy targets (**required**)
-- `env_files` String (or array containing strings - last entry in the array has precedence) pointing to key-value mapping of environment variables to inject in to the docker container.  Broadside uses the [Dotenv](https://github.com/bkeepers/dotenv) gem to load environment files into hashes.
-- `command` Default command to use when starting service
+- `scale` How many instances of this container do you want to launch (**REQUIRED**)
 - `bootstrap_commands` List of default commands to run when bootstrapping a new service or task_definition
+- `cluster`: Overrides `ecs.cluster` for a target
+- `command` Default command to use when starting service
+- `docker_image`: Overrides main configuration `docker_image`
+- `env_files` String (or array containing strings - last entry in the array has precedence) pointing to files on the local machine containing key-value mapping of environment variables that will be injected into the docker container.  Broadside uses the [Dotenv](https://github.com/bkeepers/dotenv) gem to load environment files into hashes.
 - `predeploy_commands` List of default commands to run in an instance of the application prior to performing the deploy.
 - `service_config` Accepts any [valid AWS ECS service definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method)
 - `task_definition_config` Accepts any [valid AWS ECS task_definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#register_task_definition-instance_method)
