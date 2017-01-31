@@ -95,7 +95,7 @@ List of default commands to run in an instance of the application prior to perfo
   require_relative '../deploy_prereqs'
 
   Broadside.configure do |config|
-    config.base.prehook = proc do |param| # also supports config.base.posthook
+    config.prehook = proc do |param| # also supports config.base.posthook
       if param[:command] == :deploy && param[:subcommand] == :short
         DeployPrereqs.do_something
       else
