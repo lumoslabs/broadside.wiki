@@ -33,7 +33,7 @@ config.ssh = {
 ```
 
 - `timeout` Number of seconds given for deployment until considered a failure.
-- `targets` Your deploy targets. See [targets](#Target Configuration) section for specifics. Expects format:
+- `targets` Your deploy targets. See [targets](#target-configuration) section for specifics. Expects format:
 
 ```ruby
 config.targets = {
