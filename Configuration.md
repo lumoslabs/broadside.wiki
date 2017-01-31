@@ -35,14 +35,14 @@ config.ssh = {
 ```
 
 - `timeout` Number of seconds given for deployment until considered a failure.
-- `targets` Your deploy targets. See [targets](#target-configuration) section for specifics. Expects format:
+- `targets` Your deploy targets (**REQUIRED**). See [targets](#target-configuration) section for specifics. Expects format:
 
 ```ruby
 config.targets = {
   my_first_target: {
-    scale: NUM,
-    env_file: 'path_relative_to_conf_file_or_absolute_path',
-    command: 'optional_command_to_pass_into_application_container',
+    scale: 2,
+    env_file: '/some/path/.some.config',
+    command: ['some', 'optional', 'command', 'to', 'run'],
     predeploy_commands: [
       'first_predeploy_command',
     ]
@@ -59,7 +59,7 @@ config.targets = {
 Targets can be configured independently of each other and also overload some higher level config on a case by case basis.  Each target consists of a hash and can have the following keys configured:
 
 - `scale`: Default scale used if not specified in deploy targets (**required**)
-- `env_files` String (or array containing strings - last entry in the array has precedence) pointing to key-value mapping of environment variables to inject in to the docker container.
+- `env_files` String (or array containing strings - last entry in the array has precedence) pointing to key-value mapping of environment variables to inject in to the docker container.  Broadside uses the [Dotenv](https://github.com/bkeepers/dotenv) gem to load environment files into hashes.
 - `command` Default command to use when starting service
 - `bootstrap_commands` List of default commands to run when bootstrapping a new service or task_definition
 - `predeploy_commands` List of default commands to run in an instance of the application prior to performing the deploy.
