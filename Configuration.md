@@ -10,11 +10,9 @@ end
 By default, the CLI will assume the existence of a `config/broadside.conf.rb` file in your application root directory. You may optionally place a `~/.broadside/config.rb` global configuration file in your home directory. The global configuration will be used as a fallback, which is useful for defining `ssh` configs or other defaults that a specific application would not want to check in.
 
 ## List of Configurations
-#### `application` Name of your application (required)
-
-#### `aws.region` AWS region that your infrastructure is hosted on.
-
-#### `aws.credentials`
+- `application` Name of your application (required)
+- `aws.region` AWS region that your infrastructure is hosted on.
+- `aws.credentials`
 
 #### `ecs.cluster` Name of ECS cluster for where to deploy the application
 
