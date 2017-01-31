@@ -28,7 +28,7 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
   end
   ```
 
-1. Configure your deploy targets. We recommend using a name like RAILSENV\_APPLICATIONROLE, e.g. `staging_web`. Each target should follow the format listed [here](Configuration#deploytargets)
+1. Configure your deploy targets. We recommend using a name like `ENV\_ROLE`, e.g. `staging_web` or `production_worker`. Each target should follow the format listed [here](Configuration#target-configuration).
 1. See more [configuration options](Configuration)
 
 ## ECS Setup
