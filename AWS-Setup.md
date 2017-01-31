@@ -35,14 +35,15 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
 
 ### AWS Credentials
 
-Broadside expects AWS credentials to exist in dotfiles as expected for [aws cli](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html). Essentially, you will need the following file:
+Broadside expects AWS credentials to exist in dotfiles as expected for [aws cli](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html). You will either need to create the file __~/.aws/credentials__:
 
-__~/.aws/credentials__
 ```
 [default]
 aws_access_key_id=YOUR_ACCESS_KEY_ID
 aws_secret_access_key=YOUR_SECRET_ACCESS_KEY
 ```
+
+_Or_ you can manually build an `Aws::Credentials` object and configure it at `config.aws.credentials`.
 
 ### IAM Permissions
 1. Broadside uses the AWS API and thus requires permissions to perform deployments. Here is a suitable IAM policy:
