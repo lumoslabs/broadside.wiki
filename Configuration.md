@@ -34,7 +34,7 @@ config.ssh = {
 }
 ```
 
-- `timeout` Number of seconds given for deployment until considered a failure.
+- `timeout` Number of seconds to wait before deployment is considered a failure and rolled back.
 - `targets` Your deploy targets (**REQUIRED**). See [targets](#target-configuration) section for specifics. Expects format:
 
 ```ruby
