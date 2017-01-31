@@ -13,7 +13,7 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
   production_worker
   ```
 
-- __family__: The application name plus the deploy target, i.e. `MYAPPNAME_MYDEPLOYTARGET`. When deploying a given target for your application, the family name is used to look up the corresponding task definition and service on ECS.
+- __family__: The application name plus the deploy target, i.e. `myappname_mytarget`. When deploying a given target for your application, the family name is used to look up the corresponding task definition and service on ECS.
 
 ## Application Setup
 1. Within your application directory, Create a `config/broadside.conf.rb` file.
@@ -28,8 +28,8 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
   end
   ```
 
-1. Configure your deploy targets. We recommend using a name like `ENV\_ROLE`, e.g. `staging_web` or `production_worker`. Each target should follow the format listed [here](Configuration#target-configuration).
-1. See more [configuration options](Configuration)
+1. Configure your deploy targets. We recommend using a name like `environment_role`, e.g. `staging_web` or `production_worker`. Each target should follow the format listed [here](Configuration#target-configuration).
+1. See more [configuration options](Configuration).
 
 ## ECS Setup
 
@@ -52,7 +52,7 @@ aws_secret_access_key=YOUR_SECRET_ACCESS_KEY
       "Version": "2012-10-17",
       "Statement": [
           {
-              "Sid": "Stmt1466038215000",
+              "Sid": "Stmt12345",
               "Effect": "Allow",
               "Action": [
                   "ec2:DescribeInstances"
@@ -62,7 +62,7 @@ aws_secret_access_key=YOUR_SECRET_ACCESS_KEY
               ]
           },
           {
-              "Sid": "Stmt1466039077000",
+              "Sid": "Stmt12345",
               "Effect": "Allow",
               "Action": [
                   "ecs:DeregisterTaskDefinition",
