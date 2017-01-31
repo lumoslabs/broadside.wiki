@@ -18,7 +18,7 @@ By default, the CLI will assume the existence of a `config/broadside.conf.rb` fi
 - `ecs.poll_frequency` Number of seconds in between polling ECS for deployment status updates.
 - `application` Name of your application (**REQUIRED**)
 - `docker_image` Docker image that your application uses.  Can be overridden on a per target basis. (**REQUIRED**) 
-- `logger` Set it to any logger you want.
+- `logger` Set it to any ruby `Logger` you want.
 - `prehook` See section on [hooks](#hooks).
 - `posthook` See section on [hooks](#hooks).
 - `ssh` SSH configurations to access instances in your cluster. Required if you need to use certs or particular settings to get to your instances. Expects format:
