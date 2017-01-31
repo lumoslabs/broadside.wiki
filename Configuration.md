@@ -11,6 +11,8 @@ end
 
 **You may optionally place a `~/.broadside/config.rb` global configuration file in your home directory**. The global configuration will be used as a fallback, which is useful for defining `ssh` configs or other defaults that a specific application would not want to check in or that are shared across many applications on a machine.
 
+Both these files are just raw ruby that will be evaluated, so you can do whatever you want in there as long as you have a `Broadside.configure` block.
+
 ## List of Configurations
 - `aws.region` AWS region that your infrastructure is hosted on.
 - `aws.credentials` You can set this manually or it will be automatically constructed with the machine's default credentials as `Aws::SharedCredentials.new.credentials`.
@@ -70,14 +72,10 @@ Targets can be configured independently of each other and also overload some hig
 
 # Hooks
 
-- You can define your own prehooks and posthooks if you are using broadside from the command line.
-- This can be useful if you need to perform some prerequisite actions or cleanup tasks.
+- You can define your own prehooks and posthooks if you are using broadside from the command line.  These will be run on the local machine. This can be useful if you need to perform some prerequisite actions or cleanup tasks.
 - In your `broadside.conf.rb`, add the following:
 
   ```ruby
-  # optionally require external code, if you don't want logic in the configuration file
-  require_relative '../deploy_prereqs'
-
   Broadside.configure do |config|
     config.prehook = proc do |param| # also supports config.base.posthook
       if param[:command] == :deploy && param[:subcommand] == :short
