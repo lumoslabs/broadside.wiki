@@ -16,7 +16,7 @@ By default, the CLI will assume the existence of a `config/broadside.conf.rb` fi
 - `aws.credentials` You can set this manually or it will be automatically constructed with the machine's default credentials as `Aws::SharedCredentials.new.credentials`.
 - `ecs.cluster` Name of the ECS cluster that will be the default deployment destination.
 - `ecs.poll_frequency` Number of seconds in between polling ECS for deployment status updates.
-- `application` Name of your application (**required**)
+- `application` Name of your application (**REQUIRED**)
 - `docker_image` Docker image that your application uses.  Can be overridden on a per target basis.
 - `logger` Set it to any logger you want.
 - `prehook` See section on [hooks](#hooks).
