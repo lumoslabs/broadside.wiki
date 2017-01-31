@@ -10,33 +10,25 @@ end
 By default, the CLI will assume the existence of a `config/broadside.conf.rb` file in your application root directory. You may optionally place a `~/.broadside/config.rb` global configuration file in your home directory. The global configuration will be used as a fallback, which is useful for defining `ssh` configs or other defaults that a specific application would not want to check in.
 
 ## List of Configurations
-#### aws.region
-AWS region that your infrastructure is hosted on.
+#### `application` Name of your application (required)
 
-#### aws.credentials
+#### `aws.region` AWS region that your infrastructure is hosted on.
 
-#### ecs.cluster
-Name of ECS cluster for where to deploy the application
+#### `aws.credentials`
 
-#### ecs.poll_frequency
-Number of seconds in between polling ECS for deployment status updates.
+#### `ecs.cluster` Name of ECS cluster for where to deploy the application
 
-#### application
-Name of your application.
+#### `ecs.poll_frequency` Number of seconds in between polling ECS for deployment status updates.
 
-#### docker_image
-Docker image that your application uses.
+#### `docker_image` Docker image that your application uses.  Can be overridden on a per target basis.
 
-#### logger
+#### `logger`
 
-#### prehook
-See section on [hooks](#hooks)
+#### `prehook` See section on [hooks](#hooks)
 
-#### posthook
-See section on [hooks](#hooks)
+#### `posthook` See section on [hooks](#hooks)
 
-#### ssh
-SSH configurations to access instances in your cluster. Expects format:
+#### `ssh` SSH configurations to access instances in your cluster. Expects format:
 
 ```ruby
 TARGET_NAME: {
@@ -49,21 +41,24 @@ TARGET_NAME: {
 }
 ```
 
-#### timeout
-Number of seconds given for deployment until considered a failure.
+#### `timeout` Number of seconds given for deployment until considered a failure.
 
-#### targets
-Your deploy targets. Expects format:
+#### `targets` Your deploy targets. See [targets][#targets] section. Expects format:
 
 ```ruby
-{
-  scale: NUM,
-  env_file: 'path_relative_to_conf_file_or_absolute_path',
-  command: 'optional_command_to_pass_into_application_container',
-  predeploy_commands: [
-    'first_predeploy_command',
+config.targets = {
+  my_first_target: {
+    scale: NUM,
+    env_file: 'path_relative_to_conf_file_or_absolute_path',
+    command: 'optional_command_to_pass_into_application_container',
+    predeploy_commands: [
+      'first_predeploy_command',
+    ]
+  },
+  my_second_target: {
+    scale: 6,
     ...
-  ]
+  }
 }
 ```
 
@@ -73,20 +68,17 @@ Targets can be configured independently of each other and also overload some hig
 
 #### `scale`: Default scale used if not specified in deploy targets.
 
-#### env_files
-String or array containing strings pointing to key-value mapping of environment variables to inject in to the docker container.
+#### `env_files` String (or array containing strings - last entry in the array has precedence) pointing to key-value mapping of environment variables to inject in to the docker container.
 
-#### command
-Default command to use
+#### `command` Default command to use when starting service
 
-#### predeploy_commands
-List of default commands to run in an instance of the application prior to performing the deploy.
+#### `bootstrap_commands` List of default commands to run when bootstrapping a new service or task_definition
 
-#### service_config
-Accepts any [valid AWS ECS service definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method)
+#### `predeploy_commands` List of default commands to run in an instance of the application prior to performing the deploy.
 
-#### task_definition_config
-Accepts any [valid AWS ECS task_definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#register_task_definition-instance_method)
+#### `service_config` Accepts any [valid AWS ECS service definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method)
+
+#### `task_definition_config` Accepts any [valid AWS ECS task_definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#register_task_definition-instance_method)
 
 # Hooks
 
