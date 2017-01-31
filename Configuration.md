@@ -71,8 +71,7 @@ Your deploy targets. Expects format:
 
 Targets can be configured independently of each other and also overload some higher level config on a case by case basis.  Each target can have the following keys configured:
 
-#### scale
-Default scale used if not specified in deploy targets.
+#### `scale`: Default scale used if not specified in deploy targets.
 
 #### env_files
 String or array containing strings pointing to key-value mapping of environment variables to inject in to the docker container.
@@ -83,6 +82,11 @@ Default command to use
 #### predeploy_commands
 List of default commands to run in an instance of the application prior to performing the deploy.
 
+#### service_config
+Accepts any [valid AWS ECS service definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method)
+
+#### task_definition_config
+Accepts any [valid AWS ECS task_definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#register_task_definition-instance_method)
 
 # Hooks
 
