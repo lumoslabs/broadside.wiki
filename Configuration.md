@@ -31,7 +31,7 @@ By default, the CLI will assume the existence of a `config/broadside.conf.rb` fi
 #### `ssh` SSH configurations to access instances in your cluster. Expects format:
 
 ```ruby
-TARGET_NAME: {
+config.ssh = {
   user: 'ssh_user',
   keyfile: 'path_to_keyfile',
   proxy: { # optionally specify a proxy host
