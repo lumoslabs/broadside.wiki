@@ -21,21 +21,24 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
 
   ```ruby
   Broadside.configure do |config|
-    config.base.application = 'your_application_name'
-    config.base.docker_image = 'your_image'
+    config.application = 'your_application_name'
+    config.docker_image = 'your_image'
     config.deploy.type = 'ecs'
     config.ecs.cluster = 'your_cluster'
-    config.deploy.targets = {}
+    config.targets = {}
   end
   ```
 
-1. Configure your deploy targets. I recommend using a name like RAILSENV\_APPLICATIONROLE, e.g. `staging_web`. Each target should follow the format listed [here](Configuration#deploytargets)
+1. Configure your deploy targets. We recommend using a name like RAILSENV\_APPLICATIONROLE, e.g. `staging_web`. Each target should follow the format listed [here](Configuration#deploytargets)
 1. See more [configuration options](Configuration)
 
 ## ECS Setup
-**Broadside can now setup your `task_definition` and `service` via the `bootstrap` command**, provided you configured the `task_definition_config` and `service_config` in your target. 
+
+### **Broadside can now setup your `task_definition` and `service` via the `bootstrap` command**, provided you configured the `task_definition_config` and `service_config` in your target. 
 
 You may alternatively choose to handle the setup steps using [terraform](https://www.terraform.io) or [aws cli](http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html).  
+
+But if you refuse to `bootstrap` (we really recommend it), here are the steps for the AWS GUI setup:
 
 1. In the ECS console, create a task definition for your application. The name of that task definition must match the _family_, e.g. APPNAME\_DEPLOYTARGET
 1. In the task definition, set up your containers:
