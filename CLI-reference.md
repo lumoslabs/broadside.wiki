@@ -4,35 +4,38 @@ For the most accurate and up to date information on what options are accepted by
 bundle exec broadside --help
 ```
 
-#### bootstrap
+#### `bootstrap`
 Attempt to set up a `task_definition` and `service` based on what you have configured.  Useful for getting things up and running - you usually only run it once.
 
-#### deploy short
+#### `deploy short`
 Initiates a deployment by first creating a new task definition with the provided docker tag, and injects environment variables from the specified `.env` file. The corresponding service is updated to deploy the new task definition, which will automatically do a blue-green deploy. On timeout or error, a rollback will ensure the most previous task definition will be deployed.
 
-#### deploy full
+#### `deploy full`
 Same as above, except specified pre-deployment commands will be run sequentially before the service is updated with the new task definition. This is where various database migrations or other setup tasks can be run.
 
-#### deploy scale
+#### `deploy scale`
 Updates the service using the existing task definition with the provided scale, taking precedence over whatever has been specified in the configuration file.
 
-#### deploy rollback
+#### `deploy rollback`
 Deregisters N task definitions and deploys the next valid one. For example, a rollback of 1 will deregister the currently deployed task definition and attempt to deploy the one immediately before.
 
-#### run
-Creates a new task definition using the provided tag and environment variables. A one-off task will be launched using this task definition; after, the created task definition will be deregistered.
+#### `run`
+Creates a new task definition using the provided tag and environment variables and run a command you provide on the command line. A one-off task will be launched using this task definition; after, the created task definition will be deregistered.
 
-#### status
+#### `status`
 Prints out useful information about what is currently deployed.
 
-#### logtail
+#### `logtail`
 Tails the logs inside one of the running containers for your service.
 
-#### ssh
+#### `ssh`
 SSHs into the host EC2 instance that is running one of the containers for your service.
 
-#### bash
+#### `bash`
 Establishes a shell inside a running container for your service.
+
+#### `list_targets`
+Display information about what is currently deployed for all your targets, including things like uptime, deployed image and tag info, and allocated memory/CPU.
 
 # CLI example usage
 - You can run `broadside` with the `--help` flag for any command and subcommand to get usage instructions.
