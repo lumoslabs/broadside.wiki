@@ -16,10 +16,10 @@ Both these files are just raw ruby that will be evaluated, so you can do whateve
 ## Gem Level Configurations
 - `aws.region` AWS region that your infrastructure is hosted on.
 - `aws.credentials` You can set this manually or it will be automatically constructed with the machine's default credentials as `Aws::SharedCredentials.new.credentials`.  See [AWS Setup](AWS Setup) for more details.
-- `ecs.cluster` Name of the ECS cluster that will be the default deployment destination. (**REQUIRED**)
+- `ecs.cluster` (**REQUIRED** - unless you configure per target) Name of the ECS cluster that will be the default deployment destination.
 - `ecs.poll_frequency` Number of seconds in between polling ECS for deployment status updates.
-- `application` Name of your application (**REQUIRED**)
-- `docker_image` Docker image that your application uses.  Can be overridden on a per target basis. (**REQUIRED**) 
+- `application` (**REQUIRED**) Name of your application
+- `docker_image` (**REQUIRED**) Docker image that your application uses.  Can be overridden on a per target basis. e.g. `quay.io/mycompany/my_image`
 - `logger` Set it to any ruby `Logger` you want.
 - `prehook` See section on [hooks](#hooks).
 - `posthook` See section on [hooks](#hooks).
@@ -65,10 +65,30 @@ Targets can be configured independently of each other and also overload some hig
 - `docker_image`: Overrides main configuration `docker_image`.
 - `env_files` String (or array containing strings - last entry in the array has precedence) pointing to files on the local machine containing key-value mapping of environment variables that will be injected into the docker container.  Absolute paths are accepted as well as paths relative to `broadside.config.rb`.  Broadside uses the [Dotenv](https://github.com/bkeepers/dotenv) gem to load environment files into hashes.
 - `predeploy_commands` Array of default commands to run in an instance of the application prior to performing the deploy.  Each command is itself an array so this is required to be an array of arrays.
-- `scale` How many instances of this container do you want to launch. (**REQUIRED**)
-- `service_config` Accepts any [valid AWS ECS service definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method). Required for running `bootstrap` without an existing AWS Service.
+- `scale` (**REQUIRED**) How many instances of this container do you want to launch. 
+- `service_config` Accepts any [valid AWS ECS service definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method). **Required for running `bootstrap` without an existing ECS Service.**  Minimal example:
+
+  ```ruby
+  service_config: {
+    deployment_configuration: {
+      minimum_healthy_percent: 0.5,
+    }
+  }
+  ```
+
 - `tag` The git tag to default to when deploying this target, e.g. `latest_tag`.
-- `task_definition_config` Accepts any [valid AWS ECS task_definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#register_task_definition-instance_method). Required for running `bootstrap` without an existing AWS Task Definition.
+- `task_definition_config` Accepts any [valid AWS ECS task_definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#register_task_definition-instance_method). **Required for running `bootstrap` without an existing AWS Task Definition**.  Minimal example:
+
+  ```ruby
+  task_definition_config: {
+    container_definitions: [
+      {
+        cpu: 1,
+        memory: 2000,
+      }
+    ]
+  }
+  ```
 
 # Hooks
 
