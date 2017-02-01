@@ -1,6 +1,6 @@
 Welcome to the broadside wiki!
 
-## [Setup](AWS Setup)
+## [AWS Setup](AWS Setup)
 Instructions on initial setup of AWS resources.
 
 ## [Configuration](Configuration)
