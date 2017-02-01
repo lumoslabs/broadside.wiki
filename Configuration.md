@@ -14,10 +14,10 @@ end
 Both these files are just raw ruby that will be evaluated, so you can do whatever you want in there as long as you have a `Broadside.configure` block.
 
 ## Gem Level Configurations
-- `aws.region` AWS region that your infrastructure is hosted on.
-- `aws.credentials` You can set this manually or it will be automatically constructed with the machine's default credentials as `Aws::SharedCredentials.new.credentials`.  See [AWS Setup](AWS Setup) for more details.
-- `ecs.cluster` (**REQUIRED** - unless you configure per target) Name of the ECS cluster that will be the default deployment destination.
-- `ecs.poll_frequency` Number of seconds in between polling ECS for deployment status updates.
+- `aws.region` AWS region that your infrastructure is hosted on.  Default `us-east-1`
+- `aws.credentials` (**REQUIRED**) You can configure this manually by constructing an `Aws::Credentials` object _OR_ it can be automatically constructed with the machine's default credentials.  See [AWS Setup](AWS Setup) for more details on setting up your machine's default AWS credentials.
+- `ecs.cluster` (**REQUIRED**) Name of the ECS cluster that will be the default deployment destination.
+- `ecs.poll_frequency` Number of seconds in between polling ECS for deployment status updates.  Default `2`.
 - `application` (**REQUIRED**) Name of your application
 - `docker_image` (**REQUIRED**) Docker image that your application uses.  Can be overridden on a per target basis. e.g. `quay.io/mycompany/my_image`
 - `logger` Set it to any ruby `Logger` you want.
