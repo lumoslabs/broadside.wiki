@@ -37,9 +37,10 @@ Establishes a shell inside a running container for your service.
 #### `list_targets`
 Display information about what is currently deployed for all your targets, including things like uptime, deployed image and tag info, and allocated memory/CPU.
 
-# CLI example usage
+# Example Usages
 - You can run `broadside` with the `--help` flag for any command and subcommand to get usage instructions.
 - Bootstrap your application:
+
   ```bash
   broadside bootstrap --target TARGET
   ```
@@ -55,6 +56,7 @@ Display information about what is currently deployed for all your targets, inclu
   ```
   broadside deploy full --target TARGET --tag DOCKER_TAG
   ```
+
 - A deploy will fail if the application is unresponsive or if the container does not launch correctly.
 In this case, an automatic rollback will happen to ensure the previous (and ideally correct) configurations are deployed.
 - Following a successful deploy, you can check your service status:
@@ -62,15 +64,18 @@ In this case, an automatic rollback will happen to ensure the previous (and idea
   ```
   broadside status --target TARGET
   ```
+
 - Or tail your logs from the container:
+
   ```
   broadside logtail --target TARGET --lines 100
   ```
+
 - If you wish the rescale your service on the fly, use:
 
   ```
   broadside deploy scale --target TARGET --scale N
   ```
 
-  Note that using this command with a provided scale will override the scale setting defined in your `broadside.conf.rb`
+  Note that using this command with a provided `scale` will override the `scale` settings configured in your `broadside.conf.rb`
 
