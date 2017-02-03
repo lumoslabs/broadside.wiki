@@ -5,7 +5,7 @@ bundle exec broadside --help
 ```
 
 #### `bootstrap`
-Attempt to set up a `task_definition` and `service` based on what you have configured.  Useful for getting things up and running - you usually only run it once.  **Requires that you have a `:task_definition_config` and `:service_config` in your [target configuration hash](Configuration#target-configuration)**
+Attempt to set up a `task_definition` and `service` based on what you have configured.  Useful for getting things up and running - you usually only run it once.  **Requires that you have a `:task_definition_config` and `:service_config` in your [target configuration hash](Configuration#target-configuration)**.
 
 #### `deploy short`
 Initiates a deployment by first creating a new task definition with the provided docker tag, and injects environment variables from the specified `.env` file. The corresponding service is updated to deploy the new task definition, which will automatically do a blue-green deploy. On timeout or error, a rollback will ensure the most previous task definition will be deployed.
