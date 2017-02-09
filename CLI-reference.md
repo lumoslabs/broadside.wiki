@@ -3,6 +3,7 @@ For the most accurate and up to date information on what options are accepted by
 ```bash
 bundle exec broadside --help
 ```
+## Deploying Stuff
 
 #### `bootstrap`
 Attempt to set up a `task_definition` and `service` based on what you have configured.  Useful for getting things up and running - you usually only run it once.  **Requires that you have a `:task_definition_config` and `:service_config` in your [target configuration hash](Configuration#target-configuration)**.  Configured `:bootstrap_commands` will be executed sequentially before launching the service.
@@ -13,11 +14,13 @@ Initiates a deployment by first creating a new task definition with the provided
 #### `deploy full`
 Same as above, except specified `:predeploy_commands` will be run sequentially before the service is updated with the new task definition. This is where various database migrations or other setup tasks can be run.
 
-#### `deploy scale`
+#### `scale`
 Updates the service using the existing task definition with the provided scale, taking precedence over whatever has been specified in the configuration file.
 
-#### `deploy rollback`
+#### `rollback`
 Deregisters N task definitions and deploys the next valid one. For example, a rollback of 1 will deregister the currently deployed task definition and attempt to deploy the one immediately before.
+
+## Other Commands
 
 #### `run`
 Creates a new task definition using the provided tag and environment variables and run a command you provide on the command line. A one-off task will be launched using this task definition; after, the created task definition will be deregistered.
