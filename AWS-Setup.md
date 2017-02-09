@@ -4,7 +4,7 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
 ## Terminology
 - __task definition__: An ECS construct defining a single application's container configurations. [More information here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html).
 - __service__: An ECS construct that defines a group of running instances of a configured task definition. [More information here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html).
-- __target__: An application can define multiple targets which may specify different commands to run, different docker images to spin up, a different scale, different environment variables, and so on. Commonly, applications may have `staging` and `production` environments, as well as running a web server, background jobs, and other various tasks. For instance, if an application defines a `staging`/`production` environment along with a web server and background worker, the deploy targets would be:
+- __target__: An application can define multiple targets which may specify different commands to run, different docker images to spin up, a different scale, different environment variables, and so on. As an example, applications may have `staging` and `production` environments, as well as running a web server, background jobs, and other various tasks, each of which would be configured as a target. If an application had a `staging` and `production` environment along with a web server and background worker for each, the deploy targets might be:
 
   ```
   staging_web
@@ -43,7 +43,13 @@ aws_access_key_id=YOUR_ACCESS_KEY_ID
 aws_secret_access_key=YOUR_SECRET_ACCESS_KEY
 ```
 
-_Or_ you can manually build an `Aws::Credentials` object and configure it at `config.aws.credentials`.
+_Or_ you can manually build an `Aws::Credentials` object and configure it manually in your `broadside.conf.rb` file:
+
+```ruby
+Broadside.configure do |config|
+  config.aws.credentials = Aws::Credentials.new('access_key', 'secret_key')
+end
+```
 
 ### IAM Permissions
 1. Broadside uses the AWS API and thus requires permissions to perform deployments. Here is a suitable IAM policy:
