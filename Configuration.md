@@ -90,13 +90,6 @@ Targets can be configured independently of each other and also overload some hig
   }
   ```
 
-### Prepackaged Commands
-There's a few commands that are used often enough that they are made available as convenience constants so you don't have to retype them, e.g.:
-
-```ruby
-Broadside::Predeploy::RAKE_DB_MIGRATE
-```
-
 # Hooks
 
 - You can define your own pre and post hooks if you are using broadside from the command line.  These procs will be executed on the _local_ machine. This can be useful if you need to perform some prerequisite actions or cleanup tasks.
