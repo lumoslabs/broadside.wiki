@@ -60,10 +60,10 @@ config.targets = {
 Targets can be configured independently of each other and also overload some higher level config on a case by case basis.  Each target consists of a hash and can have the following keys configured:
 
 - `bootstrap_commands` Array of default commands to run when bootstrapping a new service and/or task_definition.  Each command is itself an array so this is required to be an array of arrays.
-- `cluster`: Overrides `ecs.cluster` for a target.
+- `cluster`: Overrides `aws.ecs_default_cluster` for a target.
 - `command` Default command to use when starting service.
-- `docker_image`: Overrides main configuration `docker_image`.
-- `env_files` String (or array containing strings - last entry in the array has precedence) pointing to files on the local machine containing key-value mapping of environment variables that will be injected into the docker container.  Absolute paths are accepted as well as paths relative to `broadside.config.rb`.  Broadside uses the [Dotenv](https://github.com/bkeepers/dotenv) gem to load environment files into hashes.
+- `docker_image`: Overrides main configuration `default_docker_image`.
+- `env_files` String (or array containing strings) pointing to file(s) on the local machine containing key-value mapping of environment variables that will be injected into the docker container.  Absolute paths are accepted as well as paths relative to `broadside.config.rb`.  The files are loaded left to right, and so the last file  in the list has precedence. Broadside uses the [Dotenv](https://github.com/bkeepers/dotenv) gem to load environment files into hashes.
 - `predeploy_commands` Array of default commands to run in an instance of the application prior to performing the deploy.  Each command is itself an array so this is required to be an array of arrays.
 - `scale` (**REQUIRED**) How many instances of this container do you want to launch. 
 - `service_config` Accepts any [valid AWS ECS service definition](https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method). **Required for running `bootstrap` without an existing ECS Service.**  Minimal example:
