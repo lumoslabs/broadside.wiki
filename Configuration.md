@@ -19,7 +19,7 @@ Both these files are just raw ruby that will be evaluated, so you can do whateve
 - `aws.ecs_default_cluster` Name of the ECS cluster that will be the default deployment destination.
 - `aws.ecs_poll_frequency` Number of seconds in between polling ECS for deployment status updates.  Default `2`.
 - `application` (**REQUIRED**) Name of your application
-- `docker_image` (**REQUIRED**) Docker image that your application uses.  Can be overridden on a per target basis. e.g. `quay.io/mycompany/my_image`
+- `default_docker_image` Docker image that your application uses.  Can be overridden on a per target basis. e.g. `quay.io/mycompany/my_image`
 - `logger` Set it to any ruby `Logger` you want.
 - `prehook` See section on [hooks](#hooks).
 - `posthook` See section on [hooks](#hooks).
