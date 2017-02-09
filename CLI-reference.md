@@ -77,7 +77,7 @@ In this case, an automatic rollback will happen to ensure the previous (and idea
 - If you wish the rescale your service on the fly, use:
 
   ```
-  broadside deploy scale --target TARGET --scale N
+  broadside scale --target TARGET --scale N
   ```
 
   Note that using this command with a provided `scale` will override the `scale` settings configured in your `broadside.conf.rb`
