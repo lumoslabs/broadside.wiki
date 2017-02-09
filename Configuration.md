@@ -1,8 +1,9 @@
 # Configuring Broadside
-It is recommended for you to wrap your configurations in a block like so:
+Basically you do it like this:
 
 ```ruby
 Broadside.configure do |config|
+  config.application = 'my_app'
   ...
 end
 ```
