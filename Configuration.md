@@ -33,8 +33,10 @@ config.ssh = {
   user: 'ssh_user',
   keyfile: 'path_to_keyfile',
   proxy: { # optionally specify a proxy host
+    user: 'proxy_user',
     host: 'proxy_host',
-    port: 'proxy_port'
+    port: 'proxy_port',
+    keyfile: 'path_to_proxy_keyfile',
   }
 }
 ```
@@ -96,6 +98,12 @@ Targets can be configured independently of each other and also overload some hig
 # Hooks
 
 - You can define your own pre and post hooks if you are using broadside from the command line.  These procs will be executed on the _local_ machine. This can be useful if you need to perform some prerequisite actions or cleanup tasks.
+- Your proc will be able to access a hash that contains the following keys:
+  - `:command` - Name of the broadside command currently being run
+  - `:subcommand` - Name of the broadside subcommand (if available)
+  - `:options` - [GLI](https://github.com/davetron5000/gli) generated hash of command-line flags and switches for the current run
+  - `:args` - Array of args for the current run
+- You may also call `Broadside.config.targets` to get access to deploy target configurations.
 - In your `broadside.conf.rb`, add the following:
 
   ```ruby
