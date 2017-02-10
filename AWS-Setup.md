@@ -22,8 +22,8 @@ Initial setup requires some background knowledge of how ECS operates. Refer to t
   ```ruby
   Broadside.configure do |config|
     config.application = 'your_application_name'
-    config.docker_image = 'your_image'
-    config.ecs.cluster = 'your_cluster'
+    config.default_docker_image = 'your_image'
+    config.aws.ecs_default_cluster = 'your_cluster'
     config.targets = {}
   end
   ```
@@ -103,4 +103,4 @@ end
 ### Service and Task Definition Setup
 Broadside can setup your initial `task_definition` and `service` via the [`bootstrap` command](CLI-reference#bootstrap), provided you configured the `task_definition_config` and `service_config` in your target. 
 
-You may alternatively choose to handle the setup steps using [terraform](https://www.terraform.io) or [aws cli](http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html) or even the AWS GUI, though we don't recommend it.
+You may alternatively choose to handle the setup steps using [terraform](https://www.terraform.io) or [aws cli](http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html) or even the AWS GUI.
