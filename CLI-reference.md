@@ -14,10 +14,10 @@ Initiates a deployment by first creating a new task definition with the provided
 #### `deploy full`
 Same as above, except specified `:predeploy_commands` will be run sequentially before the service is updated with the new task definition. This is where various database migrations or other setup tasks can be run.
 
-#### `scale`
+#### `deploy scale`
 Updates the service using the existing task definition with the provided scale, taking precedence over whatever has been specified in the configuration file.
 
-#### `rollback`
+#### `deploy rollback`
 Deregisters N task definitions and deploys the next valid one. For example, a rollback of 1 will deregister the currently deployed task definition and attempt to deploy the one immediately before.
 
 ## Other Commands
