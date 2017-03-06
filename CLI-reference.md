@@ -45,7 +45,7 @@ Display information about what is currently deployed for all your targets, inclu
 - Bootstrap your application:
 
   ```bash
-  broadside bootstrap --target TARGET
+  broadside bootstrap --target TARGET --tag DOCKER_TAG
   ```
 - After bootstrapping, you can attempt to deploy your application:
 
@@ -53,8 +53,8 @@ Display information about what is currently deployed for all your targets, inclu
   broadside deploy short --target TARGET --tag DOCKER_TAG
   ```
 
-  A short deploy will simply launch new containers for your application if configurations have changed.
-- If you would like to run predeploy tasks prior to your deploy, you can use the full deploy command:
+  A **short** deploy will simply launch new containers for your application if configurations have changed.
+- If you would like to run predeploy tasks prior to your deploy, you can use the **full** deploy command:
 
   ```
   broadside deploy full --target TARGET --tag DOCKER_TAG
