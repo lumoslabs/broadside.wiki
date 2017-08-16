@@ -22,8 +22,11 @@ Deregisters N task definitions and deploys the next valid one. For example, a ro
 
 ## Other Commands
 
+#### `execute`
+Run a bash command directly on the specified (with `-n INDEX`) container.  You can use the `--all` switch to tell broadside to execute the command on all the containers.
+
 #### `run`
-Creates a new task definition using the provided tag and environment variables and run a command you provide on the command line. A one-off task will be launched using this task definition; after, the created task definition will be deregistered.
+Create a new task definition using the provided tag and environment variables and run a command you provide on the command line. A one-off task will be launched using this task definition; after, the created task definition will be deregistered.  The difference between `run` and `execute` is that `run` will launch a new container; `execute` will not.
 
 #### `status`
 Prints out useful information about what is currently deployed.
